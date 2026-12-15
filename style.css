@@ -1,0 +1,160 @@
+:root {
+  --paper: #eef2f7;
+  --surface: #ffffff;
+  --ink: #1b2433;
+  --muted: #566074;
+  --line: #c9d2e0;
+  --accent: #2548d8;
+  --accent-ink: #ffffff;
+  --mark: #f2c94c;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --text: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131a27;
+    --surface: #1b2436;
+    --ink: #e8edf6;
+    --muted: #a3aec3;
+    --line: #34415a;
+    --accent: #8ea6ff;
+    --accent-ink: #131a27;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+}
+
+/* Header */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem max(1.25rem, calc((100% - 720px) / 2));
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--display);
+}
+.brand { font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: 1.25rem; }
+.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.98rem; }
+.top nav a:hover { color: var(--accent); }
+
+/* Page column with the "branch" line that runs down the left side */
+main {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 2rem 3.25rem;
+}
+main::before {
+  content: "";
+  position: absolute;
+  left: 1.6rem;
+  top: 3.6rem;
+  bottom: 0;
+  width: 3px;
+  background: var(--line);
+}
+
+section { position: relative; margin-bottom: 4rem; }
+
+/* Each section opens a commit on the branch */
+section::before {
+  content: "";
+  position: absolute;
+  left: -2.2rem;
+  top: 0.55rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--accent);
+}
+section.hero::before { background: var(--accent); }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0 0 0.75rem; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.7rem; font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.3rem; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+
+.lead { font-size: 1.3rem; color: var(--muted); }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.2rem;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--accent);
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn:hover { background: var(--mark); border-color: var(--mark); color: #1b2433; }
+
+/* Projects: a simple list, separated by rules */
+.projects { list-style: none; margin: 0; padding: 0; }
+.projects li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.projects li:last-child { border-bottom: 1px solid var(--line); }
+.projects h3 a { text-decoration: none; }
+.projects h3 a:hover { text-decoration: underline; }
+.tags { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+/* Skills */
+.skills { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem 1.5rem; }
+.skills dt { font-family: var(--display); font-weight: 600; }
+.skills dd { margin: 0; color: var(--muted); }
+
+/* Contact */
+.links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+
+footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem 3.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 520px) {
+  body { font-size: 1.05rem; }
+  main { padding-left: 2.6rem; }
+  main::before { left: 1.05rem; }
+  section::before { left: -2rem; }
+  footer { padding-left: 2.6rem; }
+  .skills { grid-template-columns: 1fr; gap: 0.1rem; }
+  .skills dd { margin-bottom: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
