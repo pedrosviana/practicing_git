@@ -1,2 +1,0 @@
-# practicing_git
-t
